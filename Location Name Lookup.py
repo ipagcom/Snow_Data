@@ -1,14 +1,30 @@
 import os
+from pathlib import Path
 import requests
 import pandas as pd
+
+
+def load_env_file(path):
+    ''' Load KEY=value lines from a .env file into os.environ (existing variables win).'''
+    if not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+
 
 ####### GLOBAL VARIABLES ##########
 
 ### API KEY FOR OpenCage Geocoding API (opencagedata.com)
-### Read from the OPENCAGE_API_KEY environment variable so it isn't stored in the code
+### Read from the .env file next to this script (not tracked by git), or from
+### an OPENCAGE_API_KEY environment variable. See .env.example for the format.
+load_env_file(Path(__file__).parent / ".env")
 api_key = os.environ.get("OPENCAGE_API_KEY")
 if not api_key:
-    raise RuntimeError("Set the OPENCAGE_API_KEY environment variable to your OpenCage API key")
+    raise RuntimeError("Add OPENCAGE_API_KEY=<your key> to the .env file (see .env.example)")
 ### Source File
 source_file = "resorts.csv"
 ### Destination File
