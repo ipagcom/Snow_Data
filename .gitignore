@@ -1,0 +1,22 @@
+# Raw ECA&D downloads and extracted source files (several GB)
+*.zip
+ECA_nonblend_sd/
+ECA_blend_sd/
+SD_SOUID/
+stations.txt
+
+# Generated outputs and old data
+Snow_Data/
+_old/
+*.csv
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editor / OS
+.vscode/
+.DS_Store
+Thumbs.db
