@@ -4,7 +4,7 @@ Snowdata Loader Daily
 Loads ECA&D (European Climate Assessment & Dataset) snow-depth files and writes
 two clean CSVs for Power BI:
 
-  * Snow_Data/snow_stations.csv    - station list (from stations.txt)
+  * Snow_Data/snow_stations.csv    - station list (from Snow_Data/stations.txt)
   * Snow_Data/snow_records_all.csv - daily snow depth for every station,
                                      trimmed to the last YEARS_TO_KEEP years
                                      and limited to valid readings.
@@ -22,7 +22,7 @@ import pandas as pd
 # Folder this script lives in; all inputs/outputs are resolved relative to it
 PROJECT_DIR = Path(__file__).parent
 # Station metadata file (ID, name, country, lat/long, elevation)
-STATIONS_FILE = PROJECT_DIR / "stations.txt"
+STATIONS_FILE = PROJECT_DIR / "Snow_Data" / "stations.txt"
 # Project folder holding one SD_SOUID<source id>.txt file per snow-depth source
 # (the unzipped ECA&D ECA_nonblend_sd.zip download)
 DATA_DIR = PROJECT_DIR / "ECA_nonblend_sd"
